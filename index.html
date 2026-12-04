@@ -22,6 +22,8 @@
         --line: #343931;
         --red: #df7565;
         --green: #91a58c;
+        --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-soft: cubic-bezier(0.45, 0, 0.55, 1);
         --mono: "DM Mono", monospace;
         --sans: "DM Sans", sans-serif;
         --serif: "Playfair Display", Georgia, serif;
@@ -38,6 +40,7 @@
       }
 
       body {
+        position: relative;
         margin: 0;
         background:
           radial-gradient(ellipse at 15% 10%, #20251d 0, transparent 35%),
@@ -45,6 +48,49 @@
         color: var(--ink);
         font-family: var(--sans);
         -webkit-font-smoothing: antialiased;
+      }
+
+      body::before {
+        position: fixed;
+        z-index: 0;
+        inset: -20%;
+        background:
+          radial-gradient(ellipse at 70% 35%, rgb(223 117 101 / 7%), transparent 27%),
+          radial-gradient(ellipse at 20% 75%, rgb(145 165 140 / 6%), transparent 30%);
+        content: "";
+        pointer-events: none;
+        animation: ambient-drift 32s var(--ease-soft) infinite alternate;
+      }
+
+      body > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      @keyframes ambient-drift {
+        from { transform: translate3d(-2%, -1%, 0) scale(1); }
+        to { transform: translate3d(2%, 1%, 0) scale(1.06); }
+      }
+
+      @keyframes fade-up {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes stamp-arrive {
+        0% { opacity: 0; transform: translateY(-18%) rotate(28deg) scale(1.25); }
+        70% { opacity: 1; transform: translateY(-18%) rotate(10deg) scale(0.96); }
+        100% { opacity: 1; transform: translateY(-18%) rotate(13deg) scale(1); }
+      }
+
+      @keyframes status-pulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgb(145 165 140 / 35%); }
+        50% { box-shadow: 0 0 0 5px rgb(145 165 140 / 0%); }
+      }
+
+      @keyframes line-grow {
+        from { transform: scaleX(0); transform-origin: left; }
+        to { transform: scaleX(1); transform-origin: left; }
       }
 
       a {
@@ -82,6 +128,13 @@
         font-family: var(--serif);
         font-size: 14px;
         letter-spacing: 0;
+        transition: color 320ms var(--ease-smooth), background 320ms var(--ease-smooth), transform 550ms var(--ease-smooth);
+      }
+
+      .brand:hover .brand-mark {
+        transform: rotate(180deg);
+        background: var(--red);
+        color: var(--paper);
       }
 
       .topbar-right {
@@ -98,11 +151,31 @@
       }
 
       .topbar-nav a {
-        transition: color 180ms ease;
+        position: relative;
+        transition: color 300ms var(--ease-smooth);
+      }
+
+      .topbar-nav a::after {
+        position: absolute;
+        right: 0;
+        bottom: -7px;
+        left: 0;
+        height: 1px;
+        background: var(--red);
+        content: "";
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 320ms var(--ease-smooth);
       }
 
       .topbar-nav a:hover {
         color: var(--red);
+      }
+
+      .topbar-nav a:hover::after,
+      .topbar-nav a:focus-visible::after {
+        transform: scaleX(1);
+        transform-origin: left;
       }
 
       .status {
@@ -118,6 +191,7 @@
         border-radius: 50%;
         background: #91a58c;
         content: "";
+        animation: status-pulse 3s var(--ease-soft) infinite;
       }
 
       main {
@@ -133,6 +207,15 @@
         padding: 78px 0 86px;
         border-bottom: 1px solid var(--line);
       }
+
+      .hero > :not(.stamp) {
+        animation: fade-up 850ms var(--ease-smooth) both;
+      }
+
+      .hero .eyebrow { animation-delay: 80ms; }
+      .hero h1 { animation-delay: 190ms; }
+      .hero .hero-copy { animation-delay: 320ms; }
+      .hero .hero-bottom { animation-delay: 440ms; }
 
       .eyebrow,
       .section-label {
@@ -154,6 +237,8 @@
         height: 1px;
         background: var(--red);
         content: "";
+        transform-origin: left;
+        animation: line-grow 850ms var(--ease-smooth) 220ms both;
       }
 
       h1 {
@@ -197,16 +282,22 @@
         font-size: 10px;
         letter-spacing: 0.07em;
         text-transform: uppercase;
-        transition: background 180ms ease, transform 180ms ease;
+        transition: background 320ms var(--ease-smooth), transform 320ms var(--ease-smooth), box-shadow 320ms var(--ease-smooth);
       }
 
       .file-link:hover {
         transform: translateY(-2px);
         background: var(--red);
+        box-shadow: 0 7px 22px rgb(223 117 101 / 20%);
       }
 
       .file-link span {
         font-size: 15px;
+        transition: transform 320ms var(--ease-smooth);
+      }
+
+      .file-link:hover span {
+        transform: translate(3px, 3px);
       }
 
       .hero-note {
@@ -235,6 +326,7 @@
         text-align: center;
         text-transform: uppercase;
         transform: translateY(-18%) rotate(13deg);
+        animation: stamp-arrive 1100ms var(--ease-smooth) 450ms both;
       }
 
       .stamp::before {
@@ -251,6 +343,14 @@
         padding: 22px 0 24px;
         border-bottom: 1px solid var(--line);
       }
+
+      .meta-item {
+        animation: fade-up 800ms var(--ease-smooth) both;
+      }
+
+      .meta-item:nth-child(1) { animation-delay: 500ms; }
+      .meta-item:nth-child(2) { animation-delay: 590ms; }
+      .meta-item:nth-child(3) { animation-delay: 680ms; }
 
       .meta-item {
         padding-left: 25px;
@@ -323,6 +423,14 @@
       .notes-card {
         border: 1px solid var(--line);
         background: rgb(25 29 24 / 82%);
+        transition: border-color 360ms var(--ease-smooth), transform 360ms var(--ease-smooth), box-shadow 360ms var(--ease-smooth);
+      }
+
+      .subject-card:hover,
+      .notes-card:hover {
+        transform: translateY(-4px);
+        border-color: rgb(223 117 101 / 48%);
+        box-shadow: 0 14px 35px rgb(0 0 0 / 18%);
       }
 
       .subject-card {
@@ -342,6 +450,13 @@
         color: var(--muted);
         font-family: var(--serif);
         font-size: 82px;
+        transition: color 400ms var(--ease-smooth), background-size 500ms var(--ease-smooth);
+        background-size: 100% 100%;
+      }
+
+      .subject-card:hover .subject-portrait {
+        color: var(--red);
+        background-size: 115% 115%;
       }
 
       .subject-details {
@@ -423,12 +538,32 @@
         padding: 21px;
         border: 1px solid var(--line);
         background: rgb(25 29 24 / 82%);
-        transition: transform 180ms ease, box-shadow 180ms ease;
+        position: relative;
+        overflow: hidden;
+        transition: transform 360ms var(--ease-smooth), box-shadow 360ms var(--ease-smooth), border-color 360ms var(--ease-smooth);
+      }
+
+      .evidence-card::before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--red);
+        content: "";
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 400ms var(--ease-smooth);
       }
 
       .evidence-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 9px 22px rgb(48 43 32 / 7%);
+        transform: translateY(-7px) scale(1.01);
+        border-color: rgb(223 117 101 / 52%);
+        box-shadow: 0 14px 28px rgb(0 0 0 / 24%);
+      }
+
+      .evidence-card:hover::before {
+        transform: scaleX(1);
       }
 
       .evidence-top {
@@ -451,6 +586,13 @@
         border-radius: 50%;
         color: var(--red);
         font-size: 22px;
+        transition: border-color 360ms var(--ease-smooth), background 360ms var(--ease-smooth), transform 420ms var(--ease-smooth);
+      }
+
+      .evidence-card:hover .evidence-icon {
+        transform: rotate(12deg) scale(1.08);
+        border-color: var(--red);
+        background: rgb(223 117 101 / 9%);
       }
 
       .evidence-card h3 {
@@ -484,6 +626,8 @@
         height: 1px;
         background: var(--line);
         content: "";
+        transform-origin: left;
+        animation: line-grow 1400ms var(--ease-smooth) 600ms both;
       }
 
       .timeline-item {
@@ -502,6 +646,12 @@
         background: var(--red);
         box-shadow: 0 0 0 1px var(--red);
         content: "";
+        transition: transform 320ms var(--ease-smooth), box-shadow 320ms var(--ease-smooth);
+      }
+
+      .timeline-item:hover::before {
+        transform: scale(1.5);
+        box-shadow: 0 0 0 5px rgb(223 117 101 / 16%);
       }
 
       .timeline-time {
@@ -524,6 +674,16 @@
         color: var(--muted);
         font-size: 11px;
         line-height: 1.65;
+      }
+
+      .statement-card {
+        transition: transform 360ms var(--ease-smooth), border-color 360ms var(--ease-smooth), background 360ms var(--ease-smooth);
+      }
+
+      .statement-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--red);
+        background: #20251f;
       }
 
       .conclusion {
@@ -570,6 +730,13 @@
         text-align: center;
         text-transform: uppercase;
         transform: rotate(-9deg);
+        transition: transform 450ms var(--ease-smooth), border-color 350ms var(--ease-smooth), color 350ms var(--ease-smooth);
+      }
+
+      .verdict:hover {
+        transform: rotate(0) scale(1.06);
+        border-color: var(--red);
+        color: var(--red);
       }
 
       .disclaimer {
@@ -603,6 +770,37 @@
         font-size: 9px;
         letter-spacing: 0.06em;
         text-transform: uppercase;
+      }
+
+      @supports (animation-timeline: view()) {
+        .section {
+          animation: section-enter var(--ease-smooth) forwards;
+          animation-timeline: view();
+          animation-range: entry 0% entry 32%;
+        }
+
+        .evidence-card,
+        .statement-card,
+        .timeline-item {
+          animation: item-enter var(--ease-smooth) forwards;
+          animation-timeline: view();
+          animation-range: entry 0% entry 38%;
+        }
+
+        .evidence-card:nth-child(3n + 2),
+        .statement-card:nth-child(3n + 2) { animation-range: entry 4% entry 42%; }
+        .evidence-card:nth-child(3n),
+        .statement-card:nth-child(3n) { animation-range: entry 8% entry 46%; }
+      }
+
+      @keyframes section-enter {
+        from { opacity: 0.25; transform: translateY(32px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes item-enter {
+        from { opacity: 0.35; }
+        to { opacity: 1; }
       }
 
       @media (max-width: 700px) {
@@ -732,7 +930,8 @@
         *::before,
         *::after {
           scroll-behavior: auto !important;
-          transition-duration: 0.01ms !important;
+          animation: none !important;
+          transition: none !important;
         }
       }
     </style>
