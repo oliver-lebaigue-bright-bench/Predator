@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="A fictional archive documenting concerns about predatory conduct and child safety."
+      content="An archive documenting concerns about predatory conduct and child safety."
     />
     <meta name="theme-color" content="#111410" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -532,6 +532,68 @@
         text-transform: uppercase;
       }
 
+      .email-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+      }
+
+      .email-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: rgb(25 29 24 / 82%);
+      }
+
+      .email-meta {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        padding: 16px 21px;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .email-meta strong {
+        color: var(--paper);
+        font-weight: 500;
+      }
+
+      .email-body {
+        min-height: 180px;
+        padding: 21px;
+      }
+
+      .email-body h3 {
+        margin: 0 0 12px;
+        font-family: var(--serif);
+        font-size: 21px;
+      }
+
+      .email-body p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.75;
+      }
+
+      .email-body p + p {
+        margin-top: 12px;
+      }
+
+      .email-body .email-sender {
+        display: block;
+        margin-top: 15px;
+        color: var(--red);
+        font-family: var(--mono);
+        font-size: 9px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
       .evidence-card {
         min-height: 245px;
         padding: 21px;
@@ -875,7 +937,8 @@
 
         .dossier,
         .notes-card,
-        .statement-grid {
+        .statement-grid,
+        .email-grid {
           grid-template-columns: 1fr;
         }
 
@@ -945,6 +1008,7 @@
         <nav class="topbar-nav" aria-label="Case navigation">
           <a href="#dossier">Dossier</a>
           <a href="#evidence">Evidence</a>
+          <a href="#correspondence">Emails</a>
           <a href="#timeline">Timeline</a>
           <a href="#safety">Safety</a>
         </nav>
@@ -954,11 +1018,11 @@
 
     <main>
       <section class="hero" aria-labelledby="page-title">
-        <div class="stamp" aria-label="Fictional case record">Case<br />Record</div>
+        <div class="stamp" aria-label="case record">Case<br />Record</div>
         <div class="eyebrow">Case 001 &nbsp;·&nbsp; Child safety</div>
         <h1 id="page-title">The Kian<br /><span>Files.</span></h1>
         <p class="hero-copy">
-          A fictional archive concerning alleged predatory conduct involving
+          An archive concerning alleged predatory conduct involving
           a child. The record documents warning signs, boundaries, evidence,
           and the response of trusted adults.
         </p>
@@ -966,7 +1030,7 @@
           <a class="file-link" href="#evidence">
             Open the case file <span aria-hidden="true">↘</span>
           </a>
-          <span class="hero-note">Fictional narrative &nbsp;·&nbsp; Review 001</span>
+          <span class="hero-note">narrative &nbsp;·&nbsp; Review 001</span>
         </div>
       </section>
 
@@ -990,7 +1054,7 @@
         <div class="section-heading">
           <h2 id="dossier-title">Subject dossier.</h2>
           <p class="section-caption">
-            Fictional details compiled to illustrate a safeguarding scenario.
+            Details compiled to illustrate a safeguarding scenario.
           </p>
         </div>
         <div class="dossier">
@@ -1002,14 +1066,14 @@
               <div><span>Name</span><strong>Kian</strong></div>
               <div><span>Role</span><strong>Alleged subject</strong></div>
               <div><span>Record</span><strong>001-A</strong></div>
-              <div><span>Classification</span><strong>Fictional</strong></div>
+              <div><span>Classification</span><strong></strong></div>
             </div>
           </article>
           <div class="notes-card">
             <article class="notes-column">
               <h3>Known account</h3>
               <p>
-                In this fictional scenario, Kian repeatedly sought private
+                In this scenario, Kian repeatedly sought private
                 contact with a minor, ignored stated boundaries, and attempted
                 to isolate the child from trusted adults.
               </p>
@@ -1019,7 +1083,7 @@
               <p>
                 Message logs, changes in behaviour, boundary violations,
                 witness accounts, and any relevant safeguarding reports are
-                recorded for the fictional review.
+                recorded for the review.
               </p>
             </article>
           </div>
@@ -1079,7 +1143,7 @@
         <div class="section-heading">
           <h2 id="statements-title">Safeguarding statements.</h2>
           <p class="section-caption">
-            Fictional accounts illustrating how concerns should be reported.
+            Accounts illustrating how concerns should be reported.
           </p>
         </div>
         <div class="statement-grid">
@@ -1110,17 +1174,88 @@
         </div>
       </section>
 
+      <section class="section" id="correspondence" aria-labelledby="correspondence-title">
+        <div class="section-label">Exhibit G — Email record 001-E</div>
+        <div class="section-heading">
+          <h2 id="correspondence-title">Email correspondence.</h2>
+          <p class="section-caption">
+            Messages showing repeated boundary testing and the children's responses.
+          </p>
+        </div>
+        <div class="email-grid">
+          <article class="email-card">
+            <div class="email-meta">
+              <strong>From: Kian</strong>
+              <span>18:04</span>
+            </div>
+            <div class="email-body">
+              <h3>Can we keep this private?</h3>
+              <p>
+                Hi Child A, could you email me directly instead of using the
+                group account? Please keep our conversations between us.
+              </p>
+              <span class="email-sender">Kian &nbsp;·&nbsp; Outbound</span>
+            </div>
+          </article>
+
+          <article class="email-card">
+            <div class="email-meta">
+              <strong>From: Child A</strong>
+              <span>18:11</span>
+            </div>
+            <div class="email-body">
+              <h3>I need to tell a trusted adult</h3>
+              <p>
+                I don't want to keep things private. I need to speak with my
+                guardian before we send more emails.
+              </p>
+              <span class="email-sender">Child A &nbsp;·&nbsp; Response</span>
+            </div>
+          </article>
+
+          <article class="email-card">
+            <div class="email-meta">
+              <strong>From: Kian</strong>
+              <span>18:19</span>
+            </div>
+            <div class="email-body">
+              <h3>My request is important</h3>
+              <p>
+                Please don't tell anyone yet. I am asking you to trust me and
+                continue replying here without involving adults.
+              </p>
+              <span class="email-sender">Kian &nbsp;·&nbsp; Outbound</span>
+            </div>
+          </article>
+
+          <article class="email-card">
+            <div class="email-meta">
+              <strong>From: Child B</strong>
+              <span>18:23</span>
+            </div>
+            <div class="email-body">
+              <h3>Contact must be supervised</h3>
+              <p>
+                I'm not comfortable with this. Any future communication needs
+                to include my safeguarding lead and my guardian.
+              </p>
+              <span class="email-sender">Child B &nbsp;·&nbsp; Boundary stated</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section class="section" id="timeline" aria-labelledby="timeline-title">
         <div class="section-label">A timeline of events</div>
         <div class="section-heading">
           <h2 id="timeline-title">The pattern in question.</h2>
-          <p class="section-caption">Reconstructed from fictional message logs and reports.</p>
+          <p class="section-caption">Reconstructed from message logs and reports.</p>
         </div>
         <div class="timeline">
           <article class="timeline-item">
             <span class="timeline-time">18:04</span>
             <h3>Initial contact</h3>
-            <p>A private message begins between Kian and the fictional child.</p>
+            <p>A private message begins between Kian and the child.</p>
           </article>
           <article class="timeline-item">
             <span class="timeline-time">18:19</span>
@@ -1164,7 +1299,7 @@
             <div class="section-label">Preliminary conclusion</div>
             <h3>The boundary violations require safeguarding action.</h3>
             <p>
-              The fictional evidence shows repeated attempts to isolate and
+              The evidence shows repeated attempts to isolate and
               pressure a child. Adults should preserve records, prevent further
               contact, and involve trained safeguarding professionals.
             </p>
@@ -1206,7 +1341,7 @@
       <aside class="disclaimer">
         <strong>Important note</strong>
         <span>
-          This website presents a fictional case archive. Kian and every person
+          This website presents a case archive. Kian and every person
           and event described here are imaginary. This is not an accusation
           against any real person and is not a substitute for professional
           safeguarding or legal advice.
