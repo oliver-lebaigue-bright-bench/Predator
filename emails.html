@@ -1,0 +1,3051 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="A separate public-records reading room of real, publicly released emails. Not part of the fictional Kian case.">
+    <meta name="theme-color" content="#f2eee2">
+    <meta property="og:title" content="The Email Archive — The Kian Files">
+    <meta
+      property="og:description"
+      content="Browse a documented sample of real public emails. A separate research annex, not part of the fictional Kian case.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pred.glyphix.site/emails.html">
+    <meta property="og:image" content="https://pred.glyphix.site/kian.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Email Archive — The Kian Files">
+    <meta
+      name="twitter:description"
+      content="A separate public-records reading room. Real records, clearly labelled.">
+    <meta name="twitter:image" content="https://pred.glyphix.site/kian.jpg">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap"
+      rel="stylesheet">
+    <title>The Email Archive — The Kian Files</title>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f2eee2;
+        --paper-2: #e9e3d3;
+        --sheet: #fbf8ef;
+        --ink: #171a12;
+        --ink-soft: #33372b;
+        --muted: #5c604f;
+        --faint: #696c5c;
+        --line: rgba(23, 26, 18, 0.14);
+        --line-strong: rgba(23, 26, 18, 0.3);
+        --red: #a63c29;
+        --red-bright: #bd4a34;
+        --red-soft: #ead3ca;
+        --green: #4f6b46;
+        --dark: #14170f;
+        --dark-2: #1d2118;
+        --serif: "Fraunces", Georgia, "Times New Roman", serif;
+        --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --header-h: 68px;
+        --wrap: min(1320px, 92vw);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      * {
+        margin: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--header-h) + 16px);
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(1100px 620px at 88% -12%, #fffdf6 0%, transparent 62%),
+          radial-gradient(900px 520px at -10% 40%, #f8f4e9 0%, transparent 55%),
+          var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      body.reader-open {
+        overflow: hidden;
+      }
+
+      img,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select {
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      time {
+        font-variant-numeric: tabular-nums;
+      }
+
+      ::selection {
+        background: var(--red);
+        color: var(--paper);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--red);
+        outline-offset: 3px;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        z-index: 100;
+        padding: 10px 16px;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transform: translateY(-160%);
+        transition: transform 0.2s var(--ease);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      /* ---------- Header ---------- */
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        border-bottom: 1px solid var(--line);
+        background: rgba(242, 238, 226, 0.9);
+        -webkit-backdrop-filter: blur(16px) saturate(1.1);
+        backdrop-filter: blur(16px) saturate(1.1);
+      }
+
+      .header-inner {
+        display: flex;
+        width: var(--wrap);
+        min-height: var(--header-h);
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin: 0 auto;
+      }
+
+      .brand {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 11px;
+      }
+
+      .brand-mark {
+        position: relative;
+        display: grid;
+        width: 32px;
+        height: 32px;
+        place-items: center;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--serif);
+        font-size: 18px;
+        font-weight: 600;
+        transition: transform 0.5s var(--ease), background 0.3s;
+      }
+
+      .brand-mark::after {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--red-bright);
+        content: "";
+      }
+
+      .brand:hover .brand-mark {
+        background: var(--red);
+        transform: rotate(-6deg) scale(1.04);
+      }
+
+      .brand-copy {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+      }
+
+      .brand-name {
+        font-family: var(--serif);
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .brand-sub {
+        margin-top: 3px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .primary-nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(13px, 2vw, 28px);
+        margin-left: auto;
+      }
+
+      .primary-nav a {
+        position: relative;
+        padding: 8px 0;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 9.5px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        transition: color 0.25s;
+      }
+
+      .primary-nav a::after {
+        position: absolute;
+        right: 0;
+        bottom: 2px;
+        left: 0;
+        height: 1px;
+        background: var(--red);
+        content: "";
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.35s var(--ease);
+      }
+
+      .primary-nav a:hover,
+      .primary-nav a[aria-current="page"] {
+        color: var(--ink);
+      }
+
+      .primary-nav a:hover::after,
+      .primary-nav a[aria-current="page"]::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 11px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        font-family: var(--mono);
+        font-size: 8.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--red);
+        box-shadow: 0 0 0 3px rgba(166, 60, 41, 0.14);
+      }
+
+      /* ---------- Hero ---------- */
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-watermark {
+        position: absolute;
+        top: 50%;
+        right: -0.04em;
+        z-index: 0;
+        color: transparent;
+        font-family: var(--serif);
+        font-size: clamp(220px, 34vw, 520px);
+        font-weight: 600;
+        line-height: 0.8;
+        -webkit-text-stroke: 1px rgba(23, 26, 18, 0.07);
+        transform: translateY(-50%);
+        user-select: none;
+        pointer-events: none;
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        width: var(--wrap);
+        grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+        gap: clamp(40px, 7vw, 110px);
+        align-items: end;
+        padding: clamp(64px, 9vw, 128px) 0 clamp(52px, 7vw, 92px);
+        margin: 0 auto;
+      }
+
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--red);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      .kicker::before {
+        width: 26px;
+        height: 1px;
+        background: currentColor;
+        content: "";
+      }
+
+      .hero h1 {
+        max-width: 14ch;
+        margin-top: 22px;
+        font-family: var(--serif);
+        font-size: clamp(52px, 7vw, 98px);
+        font-weight: 400;
+        letter-spacing: -0.045em;
+        line-height: 0.92;
+      }
+
+      .hero h1 em {
+        color: var(--red);
+        font-weight: 300;
+      }
+
+      .hero h1 .dot {
+        color: var(--red);
+      }
+
+      .lede {
+        max-width: 58ch;
+        margin-top: 26px;
+        color: var(--ink-soft);
+        font-size: clamp(16px, 1.35vw, 18px);
+        line-height: 1.65;
+      }
+
+      .lede strong {
+        font-weight: 600;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 46px;
+        padding: 0 20px;
+        border: 1px solid var(--ink);
+        font-family: var(--mono);
+        font-size: 9.5px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ease);
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn--primary {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .btn--primary:hover {
+        border-color: var(--red);
+        background: var(--red);
+      }
+
+      .btn--ghost {
+        border-color: var(--line-strong);
+      }
+
+      .btn--ghost:hover {
+        border-color: var(--ink);
+        background: var(--sheet);
+      }
+
+      .btn svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+        max-width: 660px;
+        margin-top: clamp(40px, 5vw, 64px);
+        border-top: 1px solid var(--line-strong);
+      }
+
+      .hero-stat {
+        padding: 16px 14px 0 0;
+      }
+
+      .hero-stat + .hero-stat {
+        padding-left: 18px;
+        border-left: 1px solid var(--line);
+      }
+
+      .hero-stat dt {
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .hero-stat dd {
+        margin-top: 7px;
+        font-family: var(--serif);
+        font-size: clamp(20px, 2.2vw, 28px);
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+
+      .hero-card {
+        position: relative;
+        padding: 22px;
+        border: 1px solid var(--line-strong);
+        background: var(--sheet);
+        box-shadow: 14px 14px 0 rgba(23, 26, 18, 0.05);
+      }
+
+      .hero-card::before {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 4px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--red) 0 14px,
+          transparent 14px 22px
+        );
+        content: "";
+      }
+
+      .hero-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 8.5px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .stamp {
+        padding: 4px 8px;
+        border: 1px solid var(--red);
+        color: var(--red);
+        font-size: 8px;
+        letter-spacing: 0.12em;
+        transform: rotate(-3deg);
+      }
+
+      .hero-card-title {
+        margin-top: 20px;
+        font-family: var(--serif);
+        font-size: clamp(30px, 3.4vw, 42px);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 0.98;
+      }
+
+      .hero-card-meta {
+        display: grid;
+        gap: 0;
+        margin-top: 24px;
+      }
+
+      .hero-card-meta > div {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .hero-card-meta dt {
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .hero-card-meta dd {
+        text-align: right;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .hero-card-note {
+        margin-top: 16px;
+        color: var(--muted);
+        font-size: 11.5px;
+        line-height: 1.45;
+      }
+
+      /* ---------- Real-records notice ---------- */
+
+      .annex-notice {
+        background: var(--dark);
+        color: #f0eddf;
+      }
+
+      .annex-notice-inner {
+        display: grid;
+        width: var(--wrap);
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: clamp(16px, 3vw, 34px);
+        align-items: center;
+        padding: 20px 0;
+        margin: 0 auto;
+      }
+
+      .annex-notice-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #e8b3a6;
+        font-family: var(--mono);
+        font-size: 8.5px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .annex-notice-label::before {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--red-bright);
+        content: "";
+      }
+
+      .annex-notice p {
+        max-width: 88ch;
+        color: #d8d5c7;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .annex-notice p strong {
+        color: #fffdf4;
+        font-weight: 600;
+      }
+
+      .annex-notice a {
+        color: #f0b5a8;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .annex-notice a:hover {
+        color: #fff;
+      }
+
+      .annex-notice-mark {
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #8f9482;
+        white-space: nowrap;
+      }
+
+      /* ---------- Section framing ---------- */
+
+      .section {
+        padding: clamp(56px, 7vw, 96px) 0;
+      }
+
+      .section-inner {
+        width: var(--wrap);
+        margin: 0 auto;
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: 148px minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+        padding-bottom: clamp(30px, 4vw, 48px);
+      }
+
+      .section-rail {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 6px;
+      }
+
+      .section-index {
+        color: var(--red);
+        font-family: var(--serif);
+        font-size: 36px;
+        font-weight: 400;
+        letter-spacing: -0.04em;
+        line-height: 0.9;
+      }
+
+      .rail-label {
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+      }
+
+      .section-head-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(240px, 0.6fr);
+        gap: clamp(24px, 5vw, 72px);
+        align-items: end;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line-strong);
+      }
+
+      .section-kicker {
+        margin-bottom: 10px;
+        color: var(--red);
+        font-family: var(--mono);
+        font-size: 8.5px;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+      }
+
+      .section-head h2 {
+        font-family: var(--serif);
+        font-size: clamp(30px, 3.8vw, 48px);
+        font-weight: 400;
+        letter-spacing: -0.035em;
+        line-height: 1;
+      }
+
+      .section-note {
+        max-width: 46ch;
+        color: var(--muted);
+        font-size: 13.5px;
+        line-height: 1.6;
+      }
+
+      /* ---------- Archive workspace ---------- */
+
+      .section--archive {
+        padding-bottom: clamp(56px, 7vw, 90px);
+      }
+
+      .app-frame {
+        display: grid;
+        overflow: hidden;
+        grid-template-columns: minmax(330px, 0.85fr) minmax(0, 1.15fr);
+        height: clamp(560px, calc(100vh - var(--header-h) - 42px), 920px);
+        border: 1px solid var(--line-strong);
+        background: var(--sheet);
+        box-shadow: 18px 18px 0 rgba(23, 26, 18, 0.045);
+      }
+
+      .list-pane {
+        display: flex;
+        min-height: 0;
+        flex-direction: column;
+        border-right: 1px solid var(--line-strong);
+        background: #f6f2e7;
+      }
+
+      .filter-panel {
+        flex-shrink: 0;
+        padding: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .search-field {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .search-field > svg {
+        position: absolute;
+        left: 13px;
+        width: 16px;
+        height: 16px;
+        color: var(--faint);
+        pointer-events: none;
+      }
+
+      .search-field input {
+        width: 100%;
+        min-height: 42px;
+        padding: 9px 46px 9px 38px;
+        border: 1px solid var(--line-strong);
+        background: var(--sheet);
+        font-size: 13px;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      .search-field input::placeholder {
+        color: var(--faint);
+      }
+
+      .search-field input:focus {
+        border-color: var(--ink);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(166, 60, 41, 0.13);
+      }
+
+      .search-field kbd {
+        position: absolute;
+        right: 10px;
+        display: grid;
+        width: 22px;
+        height: 22px;
+        place-items: center;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 9px;
+        pointer-events: none;
+      }
+
+      .filter-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .field {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .field-label {
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .field select {
+        width: 100%;
+        min-height: 36px;
+        padding: 6px 24px 6px 9px;
+        border: 1px solid var(--line);
+        border-radius: 0;
+        background-color: var(--sheet);
+        font-size: 11.5px;
+        text-overflow: ellipsis;
+        cursor: pointer;
+      }
+
+      .field select:focus-visible {
+        border-color: var(--ink);
+      }
+
+      .filter-group {
+        padding: 0;
+        margin: 13px 0 0;
+        border: 0;
+      }
+
+      .filter-group legend {
+        margin-bottom: 6px;
+        padding: 0;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 28px;
+        padding: 4px 9px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--ink-soft);
+        font-family: var(--mono);
+        font-size: 8.5px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        transition: background 0.2s, border-color 0.2s, color 0.2s;
+      }
+
+      .chip:hover {
+        border-color: var(--line-strong);
+        background: var(--sheet);
+      }
+
+      .chip.is-active {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .chip-count {
+        color: var(--faint);
+        font-size: 8px;
+        letter-spacing: 0;
+      }
+
+      .chip.is-active .chip-count {
+        color: #bcb9a9;
+      }
+
+      .filter-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 13px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+
+      .toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--ink-soft);
+        font-size: 11px;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .toggle input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+      }
+
+      .toggle-track {
+        position: relative;
+        display: inline-flex;
+        width: 28px;
+        height: 16px;
+        flex-shrink: 0;
+        align-items: center;
+        padding: 2px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: var(--paper);
+        transition: background 0.2s, border-color 0.2s;
+      }
+
+      .toggle-track span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--faint);
+        transition: transform 0.2s var(--ease), background 0.2s;
+      }
+
+      .toggle input:checked + .toggle-track {
+        border-color: var(--ink);
+        background: var(--ink);
+      }
+
+      .toggle input:checked + .toggle-track span {
+        background: var(--paper);
+        transform: translateX(12px);
+      }
+
+      .toggle input:focus-visible + .toggle-track {
+        outline: 2px solid var(--red);
+        outline-offset: 2px;
+      }
+
+      .reset-button {
+        padding: 4px 0;
+        color: var(--red);
+        font-family: var(--mono);
+        font-size: 8.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .reset-button:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .list-meta {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 8.5px;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+
+      .list-meta-hint {
+        color: var(--faint);
+      }
+
+      .email-list {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        scrollbar-width: thin;
+        scrollbar-color: var(--line-strong) transparent;
+      }
+
+      .email-list::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      .email-list::-webkit-scrollbar-thumb {
+        border: 3px solid #f6f2e7;
+        border-radius: 999px;
+        background: var(--line-strong);
+      }
+
+      .email-item {
+        position: relative;
+        display: block;
+        width: 100%;
+        padding: 13px 18px 14px;
+        border-bottom: 1px solid var(--line);
+        background: transparent;
+        text-align: left;
+        transition: background 0.16s;
+      }
+
+      .email-item::before {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 3px;
+        background: var(--red);
+        content: "";
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform 0.22s var(--ease);
+      }
+
+      .email-item:hover {
+        background: rgba(23, 26, 18, 0.035);
+      }
+
+      .email-item[aria-pressed="true"] {
+        background: var(--sheet);
+      }
+
+      .email-item[aria-pressed="true"]::before {
+        transform: scaleY(1);
+      }
+
+      .item-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .item-sender {
+        overflow: hidden;
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .item-date {
+        flex-shrink: 0;
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 8.5px;
+        letter-spacing: 0.03em;
+      }
+
+      .item-subject {
+        display: -webkit-box;
+        overflow: hidden;
+        margin-top: 3px;
+        font-family: var(--serif);
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        line-height: 1.3;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+      }
+
+      .item-snippet {
+        display: -webkit-box;
+        overflow: hidden;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.45;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+      }
+
+      .item-foot {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .theme-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 7px;
+        border-radius: 2px;
+        background: #e9e3d3;
+        color: #4d4a3b;
+        font-family: var(--mono);
+        font-size: 7.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .theme-tag[data-theme="travel"] {
+        background: #e1e8d8;
+        color: #3c5934;
+      }
+
+      .theme-tag[data-theme="scheduling"] {
+        background: #efe4c6;
+        color: #66500f;
+      }
+
+      .theme-tag[data-theme="business"] {
+        background: #dce6e9;
+        color: #2b4f5d;
+      }
+
+      .theme-tag[data-theme="media"] {
+        background: #e5dee9;
+        color: #553f68;
+      }
+
+      .theme-tag[data-theme="legal"] {
+        background: #ead3ca;
+        color: #7f2c1c;
+      }
+
+      .theme-tag[data-theme="property"] {
+        background: #e8dfcd;
+        color: #5d4626;
+      }
+
+      .attach-flag {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 7.5px;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+
+      .attach-flag svg {
+        width: 10px;
+        height: 10px;
+      }
+
+      .list-empty {
+        display: grid;
+        flex: 1;
+        place-content: center;
+        justify-items: center;
+        padding: 40px 24px;
+        text-align: center;
+      }
+
+      .list-empty[hidden] {
+        display: none;
+      }
+
+      .list-empty-title {
+        font-family: var(--serif);
+        font-size: 24px;
+        letter-spacing: -0.02em;
+      }
+
+      .list-empty p + p {
+        max-width: 30ch;
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+
+      .list-empty .btn {
+        margin-top: 18px;
+      }
+
+      /* ---------- Reader ---------- */
+
+      .reader {
+        position: relative;
+        display: flex;
+        min-width: 0;
+        min-height: 0;
+        flex-direction: column;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background:
+          linear-gradient(180deg, rgba(255, 253, 246, 0.7), transparent 180px),
+          var(--sheet);
+        scrollbar-width: thin;
+        scrollbar-color: var(--line-strong) transparent;
+      }
+
+      .reader::-webkit-scrollbar {
+        width: 12px;
+      }
+
+      .reader::-webkit-scrollbar-thumb {
+        border: 4px solid var(--sheet);
+        border-radius: 999px;
+        background: var(--line-strong);
+      }
+
+      .reader-empty {
+        display: grid;
+        height: 100%;
+        place-content: center;
+        justify-items: center;
+        padding: 48px;
+        text-align: center;
+      }
+
+      .reader-empty[hidden] {
+        display: none;
+      }
+
+      .reader-empty-mark {
+        display: grid;
+        width: 74px;
+        height: 60px;
+        place-items: center;
+        margin-bottom: 22px;
+        border: 1px solid var(--line);
+        color: var(--red);
+        transform: rotate(-2deg);
+      }
+
+      .reader-empty-mark svg {
+        width: 38px;
+        height: 32px;
+      }
+
+      .reader-empty-title {
+        font-family: var(--serif);
+        font-size: 30px;
+        font-weight: 400;
+        letter-spacing: -0.03em;
+      }
+
+      .reader-empty-copy {
+        max-width: 34ch;
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .reader-empty-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 26px;
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .reader-doc {
+        display: flex;
+        flex-direction: column;
+        padding: 0 clamp(22px, 3.4vw, 44px) 0;
+      }
+
+      .reader-doc[hidden] {
+        display: none;
+      }
+
+      .reader-toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+        background: rgba(251, 248, 239, 0.94);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+      }
+
+      .reader-tools {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .tool-button {
+        display: inline-flex;
+        min-height: 30px;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 9px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        transition: color 0.2s, border-color 0.2s, background 0.2s;
+      }
+
+      .tool-button:hover {
+        border-color: var(--line-strong);
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      .tool-button svg {
+        width: 12px;
+        height: 12px;
+      }
+
+      .reader-close {
+        display: none;
+        padding: 5px;
+      }
+
+      .reader-head {
+        padding: clamp(24px, 3vw, 36px) 0 0;
+      }
+
+      .reader-label,
+      .reader-body-label {
+        color: var(--red);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .reader-head h3 {
+        max-width: 28ch;
+        margin-top: 10px;
+        font-family: var(--serif);
+        font-size: clamp(27px, 3.1vw, 39px);
+        font-weight: 400;
+        letter-spacing: -0.035em;
+        line-height: 1.06;
+        overflow-wrap: anywhere;
+      }
+
+      .reader-provenance {
+        margin-top: 12px;
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 8.5px;
+        letter-spacing: 0.07em;
+        overflow-wrap: anywhere;
+        text-transform: uppercase;
+      }
+
+      .reader-meta {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 26px;
+        margin-top: 26px;
+        padding: 8px 0;
+        border-top: 1px solid var(--line-strong);
+        border-bottom: 1px solid var(--line-strong);
+      }
+
+      .reader-meta > div {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr);
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .reader-meta > div:nth-last-child(-n + 2) {
+        border-bottom: 0;
+      }
+
+      .reader-meta dt {
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .reader-meta dd {
+        font-size: 11.5px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+
+      .reader-email {
+        display: block;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 9.5px;
+        overflow-wrap: anywhere;
+      }
+
+      .reader-doc-id {
+        font-family: var(--mono);
+        font-size: 9.5px !important;
+        color: var(--muted);
+      }
+
+      .reader-body {
+        padding: clamp(24px, 3vw, 36px) 0 30px;
+      }
+
+      .email-body-text {
+        margin-top: 14px;
+        color: var(--ink-soft);
+        font-size: 14px;
+        line-height: 1.75;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+
+      .email-body-text a {
+        color: var(--red);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 2px;
+      }
+
+      .email-body-text a:hover {
+        color: var(--ink);
+      }
+
+      .reader-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 20px 0 28px;
+        border-top: 1px solid var(--line-strong);
+      }
+
+      .reader-foot p {
+        max-width: 56ch;
+        color: var(--faint);
+        font-size: 10.5px;
+        line-height: 1.55;
+      }
+
+      .reader-foot p a {
+        color: var(--red);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      .source-link {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 8px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid var(--line-strong);
+        font-family: var(--mono);
+        font-size: 8.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transition: color 0.2s, border-color 0.2s;
+      }
+
+      .source-link:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+
+      .source-link svg {
+        width: 12px;
+        height: 12px;
+      }
+
+      /* ---------- Provenance ---------- */
+
+      .section--provenance {
+        border-top: 1px solid var(--line-strong);
+        background:
+          radial-gradient(900px 500px at 90% 0%, #fbf8ef 0%, transparent 70%),
+          var(--paper-2);
+      }
+
+      .provenance-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        border: 1px solid var(--line-strong);
+        background: var(--line-strong);
+      }
+
+      .prov-card {
+        position: relative;
+        display: flex;
+        min-height: 250px;
+        flex-direction: column;
+        padding: 24px 22px;
+        background: var(--sheet);
+      }
+
+      .prov-card--lead {
+        background: var(--ink);
+        color: #f2eee2;
+      }
+
+      .prov-index {
+        color: var(--red);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.14em;
+      }
+
+      .prov-card--lead .prov-index {
+        color: #e5a496;
+      }
+
+      .prov-card h3 {
+        margin-top: 20px;
+        font-family: var(--serif);
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        line-height: 1.12;
+      }
+
+      .prov-card p {
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.65;
+      }
+
+      .prov-card--lead p {
+        color: #c9c6b8;
+      }
+
+      .prov-card p strong {
+        color: inherit;
+        font-weight: 600;
+      }
+
+      .method {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+        gap: clamp(30px, 6vw, 90px);
+        padding: clamp(36px, 5vw, 56px) 0 0;
+      }
+
+      .method-main h3 {
+        font-family: var(--serif);
+        font-size: 26px;
+        font-weight: 400;
+        letter-spacing: -0.03em;
+      }
+
+      .method-main > p {
+        max-width: 68ch;
+        margin-top: 14px;
+        color: var(--ink-soft);
+        font-size: 13.5px;
+        line-height: 1.7;
+      }
+
+      .method-caution {
+        padding: 14px 16px;
+        border-left: 3px solid var(--red);
+        background: rgba(251, 248, 239, 0.7);
+        font-size: 12.5px !important;
+      }
+
+      .method-caution strong {
+        color: var(--red);
+      }
+
+      .source-list {
+        align-self: start;
+        border-top: 1px solid var(--line-strong);
+      }
+
+      .source-list > div {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .source-list dt {
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .source-list dd {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2px;
+        text-align: right;
+        font-size: 11.5px;
+        font-weight: 500;
+      }
+
+      .source-list dd a {
+        border-bottom: 1px solid var(--line-strong);
+        transition: color 0.2s, border-color 0.2s;
+      }
+
+      .source-list dd a:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+
+      .source-list dd span {
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 8px;
+        font-weight: 400;
+        letter-spacing: 0.04em;
+      }
+
+      .provenance-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-top: clamp(36px, 5vw, 56px);
+        padding-top: 22px;
+        border-top: 1px solid var(--line-strong);
+      }
+
+      .provenance-foot p {
+        max-width: 72ch;
+        color: var(--muted);
+        font-size: 11.5px;
+        line-height: 1.6;
+      }
+
+      /* ---------- Footer ---------- */
+
+      .site-footer {
+        background: var(--dark);
+        color: #e9e6d8;
+      }
+
+      .footer-inner {
+        width: var(--wrap);
+        padding: 40px 0 24px;
+        margin: 0 auto;
+      }
+
+      .footer-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 30px;
+        padding-bottom: 28px;
+        border-bottom: 1px solid rgba(233, 230, 216, 0.16);
+      }
+
+      .footer-title {
+        font-family: var(--serif);
+        font-size: 22px;
+        letter-spacing: -0.02em;
+      }
+
+      .footer-brand p {
+        margin-top: 5px;
+        color: #929686;
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .footer-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 10px 24px;
+      }
+
+      .footer-nav a {
+        color: #b9bcae;
+        font-family: var(--mono);
+        font-size: 8.5px;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        transition: color 0.2s;
+      }
+
+      .footer-nav a:hover {
+        color: #fff;
+      }
+
+      .footer-nav .to-top {
+        color: #e8b3a6;
+      }
+
+      .footer-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px 24px;
+        padding-top: 20px;
+        color: #85897a;
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      /* ---------- Responsive ---------- */
+
+      @media (max-width: 1180px) {
+        .section-head-body {
+          grid-template-columns: 1fr;
+          gap: 16px;
+          align-items: start;
+        }
+
+        .provenance-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .prov-card {
+          min-height: 220px;
+        }
+      }
+
+      @media (max-width: 1020px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+          gap: 44px;
+          align-items: start;
+        }
+
+        .hero-card {
+          max-width: 460px;
+        }
+
+        .app-frame {
+          grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.1fr);
+        }
+
+        .reader-meta {
+          grid-template-columns: 1fr;
+        }
+
+        .reader-meta > div:nth-last-child(-n + 2) {
+          border-bottom: 1px solid var(--line);
+        }
+
+        .reader-meta > div:last-child {
+          border-bottom: 0;
+        }
+
+        .method {
+          grid-template-columns: 1fr;
+          gap: 34px;
+        }
+
+        .source-list {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .app-frame {
+          display: block;
+          height: auto;
+          max-height: none;
+        }
+
+        .list-pane {
+          border-right: 0;
+        }
+
+        .email-list {
+          max-height: 58vh;
+        }
+
+        .reader {
+          display: none;
+        }
+
+        body.reader-open .reader {
+          position: fixed;
+          top: var(--header-h);
+          right: 0;
+          bottom: 0;
+          left: 0;
+          z-index: 55;
+          display: flex;
+          background: var(--sheet);
+        }
+
+        .reader-close {
+          display: inline-flex;
+        }
+
+        .reader-empty {
+          display: none;
+        }
+
+        .reader-doc {
+          padding-bottom: 0;
+        }
+
+        .section-head {
+          grid-template-columns: 92px minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 720px) {
+        :root {
+          --header-h: 62px;
+        }
+
+        .primary-nav a[href="#provenance"],
+        .status-pill {
+          display: none;
+        }
+
+        .hero-inner {
+          padding-top: 54px;
+        }
+
+        .hero h1 {
+          font-size: clamp(46px, 14vw, 70px);
+        }
+
+        .hero-stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          row-gap: 18px;
+        }
+
+        .hero-stat:nth-child(3) {
+          padding-left: 0;
+          border-left: 0;
+        }
+
+        .annex-notice-inner {
+          grid-template-columns: 1fr;
+          gap: 10px;
+          padding: 18px 0;
+        }
+
+        .annex-notice-mark {
+          display: none;
+        }
+
+        .section-head {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .section-rail {
+          flex-direction: row;
+          align-items: baseline;
+          gap: 12px;
+        }
+
+        .section-index {
+          font-size: 26px;
+        }
+
+        .section-head-body {
+          padding-bottom: 14px;
+        }
+
+        .filter-row {
+          grid-template-columns: 1fr;
+        }
+
+        .app-frame {
+          box-shadow: 10px 10px 0 rgba(23, 26, 18, 0.045);
+        }
+
+        .list-pane {
+          height: auto;
+        }
+
+        .email-list {
+          max-height: 62vh;
+        }
+
+        .reader-toolbar {
+          padding: 10px 0;
+        }
+
+        .reader-meta > div {
+          grid-template-columns: 62px minmax(0, 1fr);
+        }
+
+        .reader-foot {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .provenance-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .prov-card {
+          min-height: 0;
+        }
+
+        .provenance-foot {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .footer-top {
+          flex-direction: column;
+        }
+
+        .footer-nav {
+          justify-content: flex-start;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .header-inner {
+          gap: 12px;
+        }
+
+        .primary-nav a[aria-current="page"] {
+          display: none;
+        }
+      }
+
+      @media (max-width: 460px) {
+        :root {
+          --wrap: 91vw;
+        }
+
+        .brand-sub {
+          display: none;
+        }
+
+        .primary-nav {
+          gap: 14px;
+        }
+
+        .primary-nav a {
+          font-size: 8.5px;
+        }
+
+        .hero-actions .btn {
+          width: 100%;
+        }
+
+        .filter-panel {
+          padding: 12px;
+        }
+
+        .list-meta {
+          padding: 9px 12px;
+        }
+
+        .email-item {
+          padding: 12px 14px 13px;
+        }
+
+        .reader-doc {
+          padding: 0 16px;
+        }
+
+        .reader-head h3 {
+          font-size: 26px;
+        }
+
+        .reader-meta {
+          gap: 0;
+        }
+
+        .email-body-text {
+          font-size: 13.5px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">K</span>
+          <span class="brand-copy">
+            <span class="brand-name">The Kian Files</span>
+            <span class="brand-sub">Public records annex</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Annex navigation">
+          <a href="index.html">Case file</a>
+          <a href="emails.html" aria-current="page">Reading room</a>
+          <a href="#provenance">Provenance</a>
+        </nav>
+
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          Real records
+        </span>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="page-title">
+        <span class="hero-watermark" aria-hidden="true">@</span>
+        <div class="hero-inner">
+          <div class="hero-main">
+            <p class="kicker">Annex 02 · Public records</p>
+            <h1 id="page-title">The <em>Email</em><br>Archive<span class="dot">.</span></h1>
+            <p class="lede">
+              A reading room for real emails from a publicly released archive.
+              Select a record, read the source, and check it yourself.
+              <strong>This annex is separate from the fictional Kian case.</strong>
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="#archive">
+                Open the reading room
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+                  <path d="M4 4l8 8M6 12h6V6" />
+                </svg>
+              </a>
+              <a class="btn btn--ghost" href="#provenance">How this was built</a>
+            </div>
+
+            <div role="group" aria-label="Archive sample at a glance">
+              <dl class="hero-stats">
+              <div class="hero-stat">
+                <dt>Records</dt>
+                <dd id="stat-records">79</dd>
+              </div>
+              <div class="hero-stat">
+                <dt>Senders</dt>
+                <dd id="stat-senders">36</dd>
+              </div>
+              <div class="hero-stat">
+                <dt>Span</dt>
+                <dd id="stat-range">2006–19</dd>
+              </div>
+              <div class="hero-stat">
+                <dt>Themes</dt>
+                <dd id="stat-themes">6</dd>
+              </div>
+              </dl>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Source card">
+            <div class="hero-card-head">
+              <span>Source card</span>
+              <span class="stamp">Real data</span>
+            </div>
+            <p class="hero-card-title">Public<br>archive</p>
+            <dl class="hero-card-meta">
+              <div>
+                <dt>Origin</dt>
+                <dd>House Oversight release</dd>
+              </div>
+              <div>
+                <dt>Batch</dt>
+                <dd>01 · public</dd>
+              </div>
+              <div>
+                <dt>Sample</dt>
+                <dd id="card-records">79 records</dd>
+              </div>
+              <div>
+                <dt>Access</dt>
+                <dd>Static snapshot</dd>
+              </div>
+            </dl>
+            <p class="hero-card-note">
+              Retrieved 10 December 2026 · Source files and documentation linked in
+              <a href="#provenance">provenance</a>.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <aside class="annex-notice" aria-labelledby="annex-notice-title">
+        <div class="annex-notice-inner">
+          <span class="annex-notice-label" id="annex-notice-title">Read this first</span>
+          <p>
+            <strong>These are real, publicly released records.</strong> They are not
+            part of the fictional Kian case, and nothing here is an allegation about
+            any person named. Records may be redacted, incomplete, or taken out of
+            context. <a href="#provenance">Read the provenance notes</a> before relying
+            on anything you find.
+          </p>
+          <span class="annex-notice-mark" aria-hidden="true">Annex 02 ? Public records</span>
+        </div>
+      </aside>
+
+      <section class="section section--archive" id="archive" aria-labelledby="archive-title">
+        <div class="section-inner">
+          <header class="section-head">
+            <div class="section-rail" aria-hidden="true">
+              <span class="section-index">01</span>
+              <span class="rail-label">Reading room</span>
+            </div>
+            <div class="section-head-body">
+              <div>
+                <p class="section-kicker">Browse the sample</p>
+                <h2 id="archive-title">Read the record.</h2>
+              </div>
+              <p class="section-note">
+                Search subjects, senders and message text. Select a record to read it
+                in full. All content is rendered as plain text.
+              </p>
+            </div>
+          </header>
+
+          <div class="app-frame">
+            <div class="list-pane">
+              <div class="filter-panel">
+                <div class="search-field">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">
+                    <circle cx="8.5" cy="8.5" r="5.5" />
+                    <path d="M13 13l4 4" />
+                  </svg>
+                  <label class="sr-only" for="search-input">Search emails</label>
+                  <input
+                    id="search-input"
+                    type="search"
+                    placeholder="Search sender, subject or text…"
+                    autocomplete="off"
+                    spellcheck="false">
+                  <kbd aria-hidden="true">/</kbd>
+                </div>
+
+                <div class="filter-row">
+                  <div class="field">
+                    <label class="field-label" for="sender-select">Sender</label>
+                    <select id="sender-select">
+                      <option value="all">All senders</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="sort-select">Order</label>
+                    <select id="sort-select">
+                      <option value="newest">Newest first</option>
+                      <option value="oldest">Oldest first</option>
+                      <option value="sender">Sender A–Z</option>
+                    </select>
+                  </div>
+                </div>
+
+                <fieldset class="filter-group">
+                  <legend class="field-label">Theme</legend>
+                  <div class="chips" id="theme-chips">
+                    <button class="chip is-active" type="button" data-theme="all" aria-pressed="true">
+                      All <span class="chip-count" data-count="all">79</span>
+                    </button>
+                    <button class="chip" type="button" data-theme="travel" aria-pressed="false">
+                      Travel <span class="chip-count" data-count="travel">16</span>
+                    </button>
+                    <button class="chip" type="button" data-theme="scheduling" aria-pressed="false">
+                      Scheduling <span class="chip-count" data-count="scheduling">11</span>
+                    </button>
+                    <button class="chip" type="button" data-theme="business" aria-pressed="false">
+                      Business <span class="chip-count" data-count="business">10</span>
+                    </button>
+                    <button class="chip" type="button" data-theme="media" aria-pressed="false">
+                      Media <span class="chip-count" data-count="media">22</span>
+                    </button>
+                    <button class="chip" type="button" data-theme="legal" aria-pressed="false">
+                      Legal <span class="chip-count" data-count="legal">11</span>
+                    </button>
+                    <button class="chip" type="button" data-theme="property" aria-pressed="false">
+                      Property <span class="chip-count" data-count="property">9</span>
+                    </button>
+                  </div>
+                </fieldset>
+
+                <div class="filter-foot">
+                  <label class="toggle">
+                    <input type="checkbox" id="attach-toggle">
+                    <span class="toggle-track" aria-hidden="true"><span></span></span>
+                    <span>Has attachments</span>
+                  </label>
+                  <button class="reset-button" type="button" id="reset-filters">Reset filters</button>
+                </div>
+              </div>
+
+              <div class="list-meta">
+                <p id="results-count" aria-live="polite">All 79 records</p>
+                <span class="list-meta-hint">Select to read</span>
+              </div>
+
+              <ul class="email-list" id="email-list" aria-labelledby="archive-title"></ul>
+
+              <div class="list-empty" id="archive-empty" hidden>
+                <p class="list-empty-title">No records match.</p>
+                <p>Try a broader search or reset the filters.</p>
+                <button class="btn btn--ghost" type="button" id="empty-reset">Reset filters</button>
+              </div>
+            </div>
+
+            <section class="reader" id="reader" aria-label="Email reader">
+              <div class="reader-empty" id="reader-empty">
+                <div class="reader-empty-mark" aria-hidden="true">
+                  <svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <rect x="1" y="1" width="46" height="38" />
+                    <path d="M1 2l23 19L47 2" />
+                  </svg>
+                </div>
+                <p class="reader-empty-title">Select a record</p>
+                <p class="reader-empty-copy">
+                  Choose an email from the list to read the full message, its
+                  participants, and the source record.
+                </p>
+                <p class="reader-empty-meta">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  Real public records · rendered as text
+                </p>
+              </div>
+
+              <article class="reader-doc" id="reader-doc" aria-labelledby="reader-subject" hidden>
+                <div class="reader-toolbar">
+                  <span class="theme-tag" id="reader-theme">Travel</span>
+                  <div class="reader-tools">
+                    <button class="tool-button" type="button" id="reader-copy">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false">
+                        <rect x="5.5" y="5.5" width="8" height="8" />
+                        <path d="M10.5 5.5V2.5h-8v8h3" />
+                      </svg>
+                      <span>Copy link</span>
+                    </button>
+                    <button class="tool-button reader-close" type="button" id="reader-close" aria-label="Close reading pane">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+                        <path d="M3 3l10 10M13 3L3 13" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <header class="reader-head">
+                  <p class="reader-label">Subject</p>
+                  <h3 id="reader-subject">Email subject</h3>
+                  <p class="reader-provenance">
+                    Public record · <span id="reader-doc-id">—</span>
+                  </p>
+                </header>
+
+                <dl class="reader-meta">
+                  <div>
+                    <dt>From</dt>
+                    <dd>
+                      <span id="reader-sender">—</span>
+                      <span class="reader-email" id="reader-sender-email"></span>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Date</dt>
+                    <dd id="reader-date">—</dd>
+                  </div>
+                  <div>
+                    <dt>To</dt>
+                    <dd id="reader-to">—</dd>
+                  </div>
+                  <div id="reader-cc-row" hidden>
+                    <dt>Cc</dt>
+                    <dd id="reader-cc">—</dd>
+                  </div>
+                  <div>
+                    <dt>Thread</dt>
+                    <dd class="reader-doc-id" id="reader-thread">—</dd>
+                  </div>
+                  <div id="reader-attach-row" hidden>
+                    <dt>Attachments</dt>
+                    <dd id="reader-attach">—</dd>
+                  </div>
+                </dl>
+
+                <div class="reader-body">
+                  <p class="reader-body-label">Message text</p>
+                  <div class="email-body-text" id="reader-body"></div>
+                </div>
+
+                <footer class="reader-foot">
+                  <p>
+                    Redactions from the source appear as █. Phone numbers are masked
+                    in this view. Read the
+                    <a href="#provenance">provenance notes</a> before quoting.
+                  </p>
+                  <a
+                    class="source-link"
+                    id="reader-source"
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    hidden>
+                    View source record
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+                      <path d="M4 4l8 8M6 12h6V6" />
+                    </svg>
+                  </a>
+                </footer>
+              </article>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <p class="sr-only" aria-live="polite" id="reader-announcement"></p>
+
+      <section class="section section--provenance" id="provenance" aria-labelledby="provenance-title">
+        <div class="section-inner">
+          <header class="section-head">
+            <div class="section-rail" aria-hidden="true">
+              <span class="section-index">02</span>
+              <span class="rail-label">Provenance</span>
+            </div>
+            <div class="section-head-body">
+              <div>
+                <p class="section-kicker">Source &amp; method</p>
+                <h2 id="provenance-title">Know what you are reading.</h2>
+              </div>
+              <p class="section-note">
+                A short, documented sample — not the whole archive, and not a
+                conclusion. The notes below explain where the records come from and
+                what was changed for this reading view.
+              </p>
+            </div>
+          </header>
+
+          <div class="provenance-grid">
+            <article class="prov-card prov-card--lead">
+              <span class="prov-index">A</span>
+              <h3>Real records, separate case.</h3>
+              <p>
+                Every email in this reading room comes from the publicly released
+                public archive, built from House Oversight Committee material and
+                other public sources. These documents are real. The Kian case on the
+                main site is fiction. The two are deliberately kept apart.
+              </p>
+            </article>
+
+            <article class="prov-card">
+              <span class="prov-index">B</span>
+              <h3>What was sampled.</h3>
+              <p>
+                This snapshot holds <strong id="prov-records">79</strong> records
+                from release batch 1, dated <strong id="prov-range">February 2006 – March 2019</strong>.
+                It was filtered for readability and balanced across six broad themes
+                so the room is browsable without loading the full 1.78 million-email
+                dataset in your browser.
+              </p>
+            </article>
+
+            <article class="prov-card">
+              <span class="prov-index">C</span>
+              <h3>What was removed.</h3>
+              <p>
+                Explicit, abusive, and victim-identifying material was excluded, as
+                were promotional mail and messages from a small list of named
+                individuals. Phone numbers are masked in the reading view. Existing
+                redactions from the source are preserved as █ and were not reversed.
+              </p>
+            </article>
+
+            <article class="prov-card">
+              <span class="prov-index">D</span>
+              <h3>What the themes are.</h3>
+              <p>
+                Travel, scheduling, business, media, legal, and property are
+                automatic labels for navigation only. They are not findings, legal
+                categories, or claims about the people in the records. A message can
+                be misclassified — read the text, not the tag.
+              </p>
+            </article>
+          </div>
+
+          <div class="method">
+            <div class="method-main">
+              <h3>Method in one paragraph.</h3>
+              <p id="method-copy">
+                Deterministic sample of non-promotional House Oversight
+                correspondence from batch 1. Records were filtered for readability
+                and to exclude explicit, abusive, or victim-identifying material, then
+                balanced across six thematic groups with caps per sender and thread.
+                Themes are assigned automatically for navigation and are not findings.
+              </p>
+              <p class="method-caution">
+                <strong>Not evidence.</strong> This is an incomplete, automated sample
+                of a much larger archive. Absence, presence, ordering, and labels here
+                should not be treated as proof of anything. For research or reporting,
+                go to the primary source.
+              </p>
+            </div>
+
+            <dl class="source-list">
+              <div>
+                <dt>Dataset</dt>
+                <dd>
+                  <span>Public dataset</span>
+                  <span>Documented sample snapshot</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Documentation</dt>
+                <dd>
+                  <span>Release documentation</span>
+                  <span>Field notes &amp; context</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Release</dt>
+                <dd>
+                  House Oversight Committee
+                  <span>Batch 1 · public release</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Retrieved</dt>
+                <dd>
+                  10 December 2026
+                  <span>Static snapshot · no live search</span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="provenance-foot">
+            <p>
+              This page is an educational reading aid built on public data. It is
+              not endorsed by, affiliated with, or speaking for the original source.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <span class="footer-title">The Kian Files</span>
+            <p>Annex 02 · Public records reading room</p>
+          </div>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="index.html">Case file</a>
+            <a href="index.html#signs">Warning signs</a>
+            <a href="index.html#safety">Safety</a>
+            <a href="#archive">Reading room</a>
+            <a href="#provenance">Provenance</a>
+            <a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+          </nav>
+        </div>
+        <div class="footer-meta">
+          <span>Annex 02 · Real public records</span>
+          <span>Not part of the fictional Kian case</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="emails-data.js"></script>
+    <script>
+      (() => {
+        const archive = window.EMAIL_ARCHIVE;
+        const listEl = document.getElementById("email-list");
+        const emptyEl = document.getElementById("archive-empty");
+        const resultsEl = document.getElementById("results-count");
+        const searchEl = document.getElementById("search-input");
+        const senderEl = document.getElementById("sender-select");
+        const sortEl = document.getElementById("sort-select");
+        const attachEl = document.getElementById("attach-toggle");
+        const chipsEl = document.getElementById("theme-chips");
+        const resetEl = document.getElementById("reset-filters");
+        const emptyResetEl = document.getElementById("empty-reset");
+        const readerEl = document.getElementById("reader");
+        const readerEmptyEl = document.getElementById("reader-empty");
+        const readerDocEl = document.getElementById("reader-doc");
+        const readerCloseEl = document.getElementById("reader-close");
+        const copyEl = document.getElementById("reader-copy");
+        const announcementEl = document.getElementById("reader-announcement");
+
+        const themeLabels = {
+          travel: "Travel",
+          scheduling: "Scheduling",
+          business: "Business",
+          media: "Media",
+          legal: "Legal",
+          property: "Property",
+        };
+
+        if (!archive || !Array.isArray(archive.emails) || !archive.emails.length) {
+          listEl.hidden = true;
+          emptyEl.hidden = false;
+          emptyEl.querySelector(".list-empty-title").textContent = "Archive unavailable";
+          emptyEl.querySelector("p + p").textContent =
+            "The record data could not be loaded. Check that the archive data file is present, then reload.";
+          emptyResetEl.hidden = true;
+          resultsEl.textContent = "No records loaded";
+          return;
+        }
+
+        const emails = archive.emails;
+        const meta = archive.meta || {};
+        const total = emails.length;
+        const dateShort = new Intl.DateTimeFormat("en-GB", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          timeZone: "UTC",
+        });
+        const dateLong = new Intl.DateTimeFormat("en-GB", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+          timeZone: "UTC",
+        });
+        const timeLong = new Intl.DateTimeFormat("en-GB", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+          timeZone: "UTC",
+        });
+
+        const state = {
+          q: "",
+          theme: "all",
+          sender: "all",
+          attachments: false,
+          sort: "newest",
+          selected: null,
+        };
+
+        emails.forEach((email) => {
+          const people = []
+            .concat(email.to || [], email.cc || [])
+            .map((person) => `${person.name || ""} ${person.email || ""}`)
+            .join(" ");
+          email.searchText = [
+            email.senderName,
+            email.senderEmail,
+            email.subject,
+            email.body,
+            people,
+            email.docId,
+            themeLabels[email.theme] || email.theme,
+          ]
+            .join(" ")
+            .toLowerCase();
+          email.dateValue = Date.parse(email.date) || 0;
+        });
+
+        const shortDate = (email) =>
+          email.dateValue ? dateShort.format(new Date(email.dateValue)) : email.date;
+
+        function formatPeople(list) {
+          if (!list || !list.length) return "Not listed";
+          return list
+            .map((person) => {
+              if (person.name && person.email && !person.name.includes("@")) {
+                return `${person.name} <${person.email}>`;
+              }
+              return person.email || person.name || "Unlisted";
+            })
+            .join(", ");
+        }
+
+        function normalizeBody(body) {
+          return String(body || "")
+            .replace(/\r\n?/g, "\n")
+            .replace(/<\s*(https?:\/\/[^>\s]+)\s*>/gi, "$1")
+            .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+            .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, "$1 ($2)")
+            .replace(/^#{1,6}\s+/gm, "")
+            .replace(/\*\*([^*]+)\*\*/g, "$1")
+            .replace(/__([^_]+)__/g, "$1")
+            .replace(/<image>/gi, "[image]")
+            .replace(/\n{4,}/g, "\n\n\n")
+            .trim();
+        }
+
+        function snippetFor(email) {
+          const text = normalizeBody(email.body)
+            .replace(/https?:\/\/\S+/gi, "[link]")
+            .replace(/\s+/g, " ")
+            .trim();
+          const clipped = text.length > 150 ? `${text.slice(0, 150).replace(/\s+\S*$/, "")}…` : text;
+          return clipped || "No message text in this record.";
+        }
+
+        function limitUrl(url) {
+          let value = url;
+          while (/[.,;:!?]$/.test(value)) value = value.slice(0, -1);
+          if (value.endsWith(")") && !value.includes("(")) value = value.slice(0, -1);
+          if (value.endsWith("]") && !value.includes("[")) value = value.slice(0, -1);
+          return value;
+        }
+
+        function appendLinkified(target, text) {
+          const pattern = /(https?:\/\/[^\s<>"'`]+|www\.[^\s<>"'`]+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,})/g;
+          let last = 0;
+          let match;
+          while ((match = pattern.exec(text)) !== null) {
+            if (match.index > last) {
+              target.appendChild(document.createTextNode(text.slice(last, match.index)));
+            }
+            let raw = match[0];
+            let href = raw;
+            if (/^www\./i.test(raw)) href = `https://${raw}`;
+            if (/^[\w.+-]+@/.test(raw)) href = `mailto:${raw}`;
+            const cleaned = limitUrl(raw);
+            const anchor = document.createElement("a");
+            anchor.href = href === raw ? limitUrl(href) : href;
+            anchor.textContent = cleaned;
+            if (!href.startsWith("mailto:")) {
+              anchor.target = "_blank";
+              anchor.rel = "noopener noreferrer";
+            }
+            target.appendChild(anchor);
+            last = match.index + raw.length;
+            if (cleaned !== raw) {
+              target.appendChild(document.createTextNode(raw.slice(cleaned.length)));
+              last = match.index + raw.length;
+            }
+          }
+          if (last < text.length) {
+            target.appendChild(document.createTextNode(text.slice(last)));
+          }
+        }
+
+        function renderBody(body) {
+          const container = document.getElementById("reader-body");
+          container.replaceChildren();
+          appendLinkified(container, normalizeBody(body));
+        }
+
+        function renderReader(email) {
+          readerEmptyEl.hidden = true;
+          readerDocEl.hidden = false;
+          readerDocEl.dataset.theme = email.theme;
+
+          const themeEl = document.getElementById("reader-theme");
+          themeEl.textContent = themeLabels[email.theme] || email.theme || "General";
+          themeEl.dataset.theme = email.theme;
+
+          document.getElementById("reader-subject").textContent =
+            email.subject || "(No subject)";
+          document.getElementById("reader-doc-id").textContent = email.docId;
+          document.getElementById("reader-sender").textContent = email.senderName;
+          document.getElementById("reader-sender-email").textContent = email.senderEmail
+            ? `<${email.senderEmail}>`
+            : "";
+          document.getElementById("reader-date").textContent = email.dateValue
+            ? `${dateLong.format(new Date(email.dateValue))} · ${timeLong.format(
+                new Date(email.dateValue)
+              )} UTC`
+            : email.date;
+          document.getElementById("reader-to").textContent = formatPeople(email.to);
+          document.getElementById("reader-thread").textContent = email.docId;
+
+          const ccRow = document.getElementById("reader-cc-row");
+          const cc = document.getElementById("reader-cc");
+          if (email.cc && email.cc.length) {
+            cc.textContent = formatPeople(email.cc);
+            ccRow.hidden = false;
+          } else {
+            cc.textContent = "";
+            ccRow.hidden = true;
+          }
+
+          const attachRow = document.getElementById("reader-attach-row");
+          const attachValue = document.getElementById("reader-attach");
+          if (email.attachments > 0) {
+            attachValue.textContent = `${email.attachments} ${
+              email.attachments === 1 ? "attachment" : "attachments"
+            }`;
+            attachRow.hidden = false;
+          } else {
+            attachValue.textContent = "";
+            attachRow.hidden = true;
+          }
+
+          renderBody(email.body);
+
+          const source = document.getElementById("reader-source");
+          if (email.docId) {
+            source.removeAttribute("href");
+            source.hidden = true;
+          } else {
+            source.hidden = true;
+          }
+        }
+
+        function updateHash(id) {
+          const hash = `#r/${encodeURIComponent(id)}`;
+          if (location.hash === hash) return;
+          try {
+            history.replaceState(null, "", hash);
+          } catch {
+            location.hash = hash;
+          }
+        }
+
+        function selectRecord(id, options) {
+          const opts = options || {};
+          const email = emails.find((item) => item.id === id);
+          if (!email) return;
+
+          state.selected = id;
+          listEl.querySelectorAll(".email-item").forEach((button) => {
+            button.setAttribute("aria-pressed", String(button.dataset.id === id));
+          });
+          renderReader(email);
+          if (opts.updateHash !== false) updateHash(id);
+          if (opts.announce !== false) {
+            announcementEl.textContent = `Now reading: ${email.subject || "no subject"}, from ${email.senderName}.`;
+          }
+          if (opts.openMobile && window.matchMedia("(max-width: 900px)").matches) {
+            document.body.classList.add("reader-open");
+            readerEl.setAttribute("role", "dialog");
+            readerEl.setAttribute("aria-modal", "true");
+            readerCloseEl.focus();
+          }
+        }
+
+        function closeMobileReader() {
+          document.body.classList.remove("reader-open");
+          readerEl.removeAttribute("role");
+          readerEl.removeAttribute("aria-modal");
+          const selectedButton = listEl.querySelector(
+            `.email-item[data-id="${window.CSS && CSS.escape ? CSS.escape(state.selected) : state.selected}"]`
+          );
+          if (selectedButton) selectedButton.focus();
+        }
+
+        function matches(email) {
+          if (state.theme !== "all" && email.theme !== state.theme) return false;
+          if (state.sender !== "all" && email.senderName !== state.sender) return false;
+          if (state.attachments && !(email.attachments > 0)) return false;
+          if (state.q) {
+            const tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+            if (!tokens.every((token) => email.searchText.includes(token))) return false;
+          }
+          return true;
+        }
+
+        function currentEmails() {
+          const filter = (email) => matches(email);
+          const list = emails.filter(filter);
+          if (state.sort === "oldest") {
+            list.sort((a, b) => a.dateValue - b.dateValue || a.id.localeCompare(b.id));
+          } else if (state.sort === "sender") {
+            list.sort(
+              (a, b) =>
+                a.senderName.localeCompare(b.senderName, "en") ||
+                b.dateValue - a.dateValue
+            );
+          } else {
+            list.sort((a, b) => b.dateValue - a.dateValue || a.id.localeCompare(b.id));
+          }
+          return list;
+        }
+
+        function makeItem(email) {
+          const wrapper = document.createElement("li");
+          wrapper.setAttribute("role", "listitem");
+
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "email-item";
+          button.dataset.id = email.id;
+          button.setAttribute("aria-pressed", String(email.id === state.selected));
+          button.addEventListener("click", () =>
+            selectRecord(email.id, { openMobile: true })
+          );
+
+          const top = document.createElement("span");
+          top.className = "item-top";
+          const sender = document.createElement("span");
+          sender.className = "item-sender";
+          sender.textContent = email.senderName;
+          const date = document.createElement("time");
+          date.className = "item-date";
+          date.dateTime = email.date;
+          date.textContent = shortDate(email);
+          top.append(sender, date);
+
+          const subject = document.createElement("span");
+          subject.className = "item-subject";
+          subject.textContent = email.subject || "(No subject)";
+
+          const snippet = document.createElement("span");
+          snippet.className = "item-snippet";
+          snippet.setAttribute("aria-hidden", "true");
+          snippet.textContent = snippetFor(email);
+
+          const foot = document.createElement("span");
+          foot.className = "item-foot";
+          const tag = document.createElement("span");
+          tag.className = "theme-tag";
+          tag.dataset.theme = email.theme;
+          tag.textContent = themeLabels[email.theme] || email.theme || "General";
+          foot.appendChild(tag);
+
+          if (email.attachments > 0) {
+            const attach = document.createElement("span");
+            attach.className = "attach-flag";
+            attach.setAttribute("aria-hidden", "true");
+            attach.innerHTML =
+              '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M5.5 7.5l4-4a2.1 2.1 0 013 3l-5.5 5.5a3.2 3.2 0 01-4.5-4.5l5-5"/></svg>';
+            attach.appendChild(
+              document.createTextNode(
+                `${email.attachments} ${email.attachments === 1 ? "file" : "files"}`
+              )
+            );
+            foot.appendChild(attach);
+          }
+
+          button.append(top, subject, snippet, foot);
+          wrapper.appendChild(button);
+          return wrapper;
+        }
+
+        function renderList() {
+          const list = currentEmails();
+          listEl.replaceChildren();
+          const fragment = document.createDocumentFragment();
+          list.forEach((email) => fragment.appendChild(makeItem(email)));
+          listEl.appendChild(fragment);
+
+          resultsEl.textContent =
+            list.length === total
+              ? `All ${total} records`
+              : `${list.length} of ${total} records match`;
+          emptyEl.hidden = list.length > 0;
+          listEl.hidden = list.length === 0;
+
+          if (!list.some((email) => email.id === state.selected)) {
+            if (list.length) {
+              selectRecord(list[0].id, { announce: false, updateHash: false });
+            } else {
+              state.selected = null;
+              readerDocEl.hidden = true;
+              readerEmptyEl.hidden = false;
+              announcementEl.textContent = "No records match the current filters.";
+            }
+          }
+        }
+
+        function syncChips() {
+          chipsEl.querySelectorAll(".chip").forEach((chip) => {
+            const active = chip.dataset.theme === state.theme;
+            chip.classList.toggle("is-active", active);
+            chip.setAttribute("aria-pressed", String(active));
+          });
+        }
+
+        function setTheme(theme) {
+          state.theme = theme;
+          syncChips();
+          renderList();
+        }
+
+        function resetFilters() {
+          state.q = "";
+          state.theme = "all";
+          state.sender = "all";
+          state.attachments = false;
+          state.sort = "newest";
+          searchEl.value = "";
+          senderEl.value = "all";
+          sortEl.value = "newest";
+          attachEl.checked = false;
+          syncChips();
+          renderList();
+          searchEl.focus();
+        }
+
+        // Populate counts, stats, and sender options from the dataset.
+        const counts = { all: total };
+        emails.forEach((email) => {
+          counts[email.theme] = (counts[email.theme] || 0) + 1;
+        });
+        chipsEl.querySelectorAll("[data-count]").forEach((node) => {
+          const value = counts[node.dataset.count] || 0;
+          node.textContent = value;
+          if (value === 0) {
+            const chip = node.closest(".chip");
+            chip.disabled = true;
+            chip.hidden = true;
+          }
+        });
+
+        const senders = [...new Set(emails.map((email) => email.senderName))].sort((a, b) =>
+          a.localeCompare(b, "en")
+        );
+        senders.forEach((name) => {
+          const option = document.createElement("option");
+          option.value = name;
+          option.textContent = name;
+          senderEl.appendChild(option);
+        });
+
+        const sample = meta.sample || {};
+        const firstYear = (sample.earliest || "").slice(0, 4);
+        const lastYear = (sample.latest || "").slice(0, 4);
+        const rangeShort = firstYear && lastYear ? `${firstYear}–${lastYear.slice(2)}` : "—";
+        const rangeLong =
+          firstYear && lastYear ? `${firstYear} – ${lastYear}` : "dates unavailable";
+
+        const setText = (id, value) => {
+          const node = document.getElementById(id);
+          if (node) node.textContent = value;
+        };
+        setText("stat-records", sample.records || total);
+        setText("stat-senders", sample.senders || senders.length);
+        setText("stat-range", rangeShort);
+        setText("stat-themes", sample.themes || Object.keys(counts).length - 1);
+        setText("card-records", `${sample.records || total} records`);
+        setText("prov-records", sample.records || total);
+        setText("prov-range", rangeLong);
+
+        const clampHash = () => {
+          if (!location.hash.startsWith("#r/")) return null;
+          try {
+            return decodeURIComponent(location.hash.slice(3));
+          } catch {
+            return null;
+          }
+        };
+
+        const initialId = clampHash();
+        if (initialId && emails.some((email) => email.id === initialId)) {
+          state.selected = initialId;
+        }
+
+        searchEl.addEventListener("input", () => {
+          state.q = searchEl.value.trim();
+          renderList();
+        });
+        senderEl.addEventListener("change", () => {
+          state.sender = senderEl.value;
+          renderList();
+        });
+        sortEl.addEventListener("change", () => {
+          state.sort = sortEl.value;
+          renderList();
+        });
+        attachEl.addEventListener("change", () => {
+          state.attachments = attachEl.checked;
+          renderList();
+        });
+        chipsEl.addEventListener("click", (event) => {
+          const chip = event.target.closest(".chip");
+          if (chip && !chip.disabled) setTheme(chip.dataset.theme);
+        });
+        resetEl.addEventListener("click", resetFilters);
+        emptyResetEl.addEventListener("click", resetFilters);
+
+        readerCloseEl.addEventListener("click", closeMobileReader);
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && document.body.classList.contains("reader-open")) {
+            closeMobileReader();
+          }
+          const tag = (document.activeElement && document.activeElement.tagName) || "";
+          if (
+            event.key === "/" &&
+            !event.metaKey &&
+            !event.ctrlKey &&
+            !event.altKey &&
+            !/INPUT|TEXTAREA|SELECT/.test(tag)
+          ) {
+            event.preventDefault();
+            searchEl.focus();
+          }
+        });
+
+        copyEl.addEventListener("click", async () => {
+          if (!state.selected) return;
+          const url = new URL(window.location.href);
+          url.hash = `r/${encodeURIComponent(state.selected)}`;
+          const label = copyEl.querySelector("span");
+          const original = label.textContent;
+          try {
+            await navigator.clipboard.writeText(url.href);
+            label.textContent = "Link copied";
+          } catch {
+            label.textContent = "Copy failed";
+          }
+          window.setTimeout(() => {
+            label.textContent = original;
+          }, 1600);
+        });
+
+        window.addEventListener("hashchange", () => {
+          const id = clampHash();
+          if (id && emails.some((email) => email.id === id)) {
+            selectRecord(id, {
+              updateHash: false,
+              openMobile: document.body.classList.contains("reader-open"),
+            });
+            const button = listEl.querySelector(`.email-item[data-id="${CSS.escape(id)}"]`);
+            if (button) button.scrollIntoView({ block: "nearest" });
+          }
+        });
+
+        renderList();
+        if (state.selected) {
+          selectRecord(state.selected, { announce: false, updateHash: false });
+          const selectedButton = listEl.querySelector(
+            `.email-item[data-id="${CSS.escape(state.selected)}"]`
+          );
+          if (selectedButton) selectedButton.scrollIntoView({ block: "nearest" });
+        }
+      })();
+    </script>
+  </body>
+</html>
